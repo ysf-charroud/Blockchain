@@ -1,0 +1,10 @@
+RAPPORT DE STAGE (exemple fictif)
+
+Étudiant   : Étudiant Exemple
+Entreprise : Entreprise Exemple
+Sujet      : Développement d'une application web interne
+
+1. Présentation de l'entreprise
+2. Missions réalisées
+3. Compétences acquises
+4. Conclusion

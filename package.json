@@ -1,0 +1,18 @@
+{
+  "name": "evaluation-stage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Projet 19 : Système d'Évaluation de Stage (Solidity + Hardhat)",
+  "scripts": {
+    "compile": "node node_modules/hardhat/internal/cli/bootstrap.js compile",
+    "test": "node node_modules/hardhat/internal/cli/bootstrap.js test",
+    "noeud": "node node_modules/hardhat/internal/cli/bootstrap.js node",
+    "deployer": "node node_modules/hardhat/internal/cli/bootstrap.js run scripts/deployer.js --network localhost",
+    "demo": "node node_modules/hardhat/internal/cli/bootstrap.js run scripts/demo.js"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "ethers": "^6.18.0",
+    "hardhat": "^2.30.0"
+  }
+}
