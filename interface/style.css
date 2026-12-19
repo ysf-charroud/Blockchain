@@ -1,0 +1,41 @@
+/* Mise en forme de la page. Aucune logique ici. */
+* { box-sizing: border-box; }
+body { margin: 0 auto; padding: 24px; max-width: 1080px; background: #f3f5f8; color: #1d2733; font: 16px/1.5 system-ui, sans-serif; }
+h1 { margin: 0; font-size: 1.6rem; }
+h2 { margin: 0 0 12px; font-size: 1.1rem; }
+header, .choix { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: end; }
+label { display: grid; gap: 4px; font-size: .85rem; color: #55616f; }
+main { display: grid; gap: 16px; }
+section { padding: 20px; background: #fff; border: 1px solid #dbe1e8; border-radius: 8px; min-width: 0; }
+.aide { margin: 0 0 12px; color: #55616f; font-size: .9rem; }
+
+select, input, button { max-width: 100%; padding: 8px 12px; border: 1px solid #aab5c1; border-radius: 6px; background: #fff; color: inherit; font: inherit; }
+button { border-color: #1f5fa8; background: #1f5fa8; color: #fff; cursor: pointer; }
+button:hover { background: #184b86; }
+:focus-visible { outline: 3px solid #f0a530; outline-offset: 2px; }
+#note { width: 90px; }
+
+/* Message : gris par défaut, vert si accepté, rouge si refusé.
+   "sticky" le garde visible quand on descend dans la page. */
+#message { position: sticky; top: 8px; margin: 16px 0; padding: 12px 16px; border-radius: 6px; background: #e4e9ef; }
+#message.ok, #verification .ok { background: #dcf3e3; color: #14562b; }
+#message.erreur, #verification .erreur { background: #fbe1df; color: #8a1c14; }
+
+#progression { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+#progression li { padding: 10px; border-radius: 6px; background: #e4e9ef; color: #55616f; text-align: center; font-size: .9rem; }
+#progression .fait { background: #dcf3e3; color: #14562b; }
+#progression .actuel { background: #14562b; color: #fff; font-weight: 600; }
+
+#details { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; font-size: .9rem; }
+#details dt { color: #55616f; }
+#details dd { margin: 0; font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+
+.actions { display: grid; gap: 10px; }
+.actions div { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.actions span { width: 90px; color: #55616f; font-size: .9rem; }
+
+#verification { margin: 12px 0 0; padding: 0; list-style: none; }
+#verification li { margin-top: 6px; padding: 8px 12px; border-radius: 6px; }
+#journal { margin: 0; padding-left: 24px; font-size: .9rem; overflow-wrap: anywhere; }
+#journal li { margin-bottom: 8px; }
+#journal small { display: block; color: #55616f; }

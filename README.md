@@ -41,10 +41,27 @@ Cette commande joue tout le scénario sur une blockchain temporaire : étapes no
 npm run noeud
 ```
 
-**Terminal 2** : déployer le contrat, puis suivre le stage.
+**Terminal 2** : déployer le contrat.
 
 ```
 npm run deployer
+```
+
+On peut ensuite utiliser la page web ou la ligne de commande. Les deux parlent au même contrat.
+
+### Avec la page web
+
+Ouvrir `interface/index.html` dans un navigateur (double-clic sur le fichier).
+
+1. Choisir un acteur en haut de la page.
+2. Cliquer sur l'action correspondante, de 1 à 6. Un rapport d'exemple se trouve dans `donnees/rapports/`.
+3. Le certificat émis est téléchargé par le navigateur. Le choisir dans « Vérifier un certificat » pour le contrôler.
+
+Après un nouveau `npm run deployer`, recharger la page.
+
+### Avec la ligne de commande
+
+```
 node scripts/cli.js creer
 node scripts/cli.js valider-stage 1
 node scripts/cli.js soumettre-rapport 1 donnees/rapports/rapport-exemple.txt
@@ -59,6 +76,8 @@ node scripts/cli.js journal 1
 
 ### Montrer la sécurité en direct
 
+Dans la page web, il suffit de garder le mauvais acteur ou de cliquer sur une étape trop tôt. En ligne de commande :
+
 - **Mauvais rôle** : `node scripts/cli.js creer --role etudiant` est refusé par le contrat.
 - **Mauvais ordre** : créer un stage, puis lancer `noter` tout de suite. Le contrat répond « Etape incorrecte ».
 - **Certificat falsifié** : copier `certificat-1.json`, changer la note dans la copie, puis lancer `verifier-certificat` sur cette copie.
@@ -68,7 +87,7 @@ node scripts/cli.js journal 1
 | Message | Solution |
 |---|---|
 | `Noeud non démarré` | Lancer `npm run noeud` dans un autre terminal |
-| `Contrat introuvable` | Lancer `npm run deployer` |
+| `Contrat introuvable` ou `Contrat non déployé` | Lancer `npm run deployer`, puis recharger la page web |
 
 Le nœud garde tout en mémoire. Après un redémarrage, il faut redéployer le contrat et recréer les stages.
 
@@ -81,6 +100,7 @@ scripts/journal.js              affichage du journal d'audit
 scripts/deployer.js             déploiement sur le noeud local
 scripts/cli.js                  interface en ligne de commande
 scripts/demo.js                 démonstration automatique
+interface/                      page web (HTML, CSS, JavaScript)
 test/                           tests du contrat et du certificat
 donnees/                        fichiers stockés hors chaîne
 docs/                           documentation

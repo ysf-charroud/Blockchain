@@ -7,3 +7,4 @@ donnees/certificats/*.json
 
 # Adresse du contrat sur le noeud local (change à chaque redémarrage)
 donnees/adresse-contrat.txt
+interface/contrat.js

@@ -69,7 +69,7 @@ Les deux dernières fonctions sont `view` : elles lisent sans modifier. Appelée
 
 ## 4. `scripts/deployer.js`
 
-Déploie le contrat avec le premier compte du nœud, qui devient l'admin. L'adresse du contrat est écrite dans `donnees/adresse-contrat.txt` pour que `cli.js` la retrouve.
+Déploie le contrat avec le premier compte du nœud, qui devient l'admin. L'adresse du contrat est écrite dans `donnees/adresse-contrat.txt` pour que `cli.js` la retrouve. Le script crée aussi `interface/contrat.js`, qui donne à la page web l'adresse et l'ABI du contrat.
 
 ## 5. `scripts/cli.js`
 
@@ -89,14 +89,42 @@ Joue tout le scénario sur une blockchain en mémoire. **`doitEchouer`** tente u
 
 Dans le journal de la démo, certains numéros de bloc manquent. Ces blocs contiennent les transactions refusées, qui n'émettent aucun événement.
 
-## 7. Les tests
+## 7. La page web (`interface/`)
+
+- **`index.html`** : la structure de la page (listes, boutons, champs de fichier).
+- **`style.css`** : les couleurs et la mise en page, sans aucune logique.
+- **`contrat.js`** : fichier généré par `npm run deployer`.
+- **`app.js`** : relie les boutons au contrat.
+
+Les fonctions de `app.js` :
+
+| Fonction | Ce qu'elle fait |
+|---|---|
+| `connecter` | Se connecte au nœud et vérifie que le contrat existe |
+| `afficherMessage`, `creerBalise` | Affichent du texte. `textContent` n'interprète pas le HTML, ce qui évite l'injection de code (XSS) |
+| `afficherListe` | Remplit la liste des stages |
+| `afficherStage` | Affiche l'avancement et les informations du stage |
+| `afficherJournal` | Affiche les événements, comme `scripts/journal.js` |
+| `lireFichier` | Lit les octets d'un fichier choisi, sans l'envoyer nulle part |
+| `telecharger` | Propose le certificat en téléchargement |
+| `ACTIONS` | Une fonction par bouton, de 1 à 6 |
+| `executer` | Lance une action avec le compte de l'acteur choisi et affiche le résultat |
+| `afficherErreur` | Affiche la raison du refus |
+| `retrouverSignataire`, `verifier` | Mêmes contrôles que dans `certificat.js` |
+| `demarrer` | Se connecte, affiche le stage et active les boutons |
+
+Les boutons ne sont jamais désactivés. Cela montre que la sécurité vient du contrat, pas de la page.
+
+La liste des acteurs n'est **pas une vraie connexion** : elle choisit un des comptes de test du nœud. En réalité, chaque acteur utiliserait son propre portefeuille, par exemple MetaMask.
+
+## 8. Les tests
 
 - **`test/EvaluationStage.test.js`** (20 tests) : déroulement normal, mauvais rôles, mauvais ordre, valeurs refusées, intégrité.
 - **`test/certificat.test.js`** (6 tests) : vrais fichiers et vraies signatures, avec note falsifiée, mauvais signataire, certificat non enregistré, fichier illisible et rapport modifié.
 
 `beforeEach` crée un contrat neuf avant chaque test : les tests ne dépendent pas les uns des autres.
 
-## 8. Les fichiers de configuration
+## 9. Les fichiers de configuration
 
 - **`hardhat.config.js`** : version du compilateur Solidity et chargement des outils Hardhat.
 - **`package.json`** : dépendances et commandes `npm run`. Les commandes lancent Hardhat avec `node`, car le raccourci habituel échoue sous Windows si le chemin contient `&`.

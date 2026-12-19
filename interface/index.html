@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Évaluation de stage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Système d'évaluation de stage</h1>
+    <div class="choix">
+      <label>J'agis en tant que
+        <select id="acteur">
+          <option value="admin">Admin (université)</option>
+          <option value="entreprise">Entreprise</option>
+          <option value="etudiant">Étudiant</option>
+          <option value="encadrant">Encadrant</option>
+        </select>
+      </label>
+      <label>Stage affiché
+        <select id="stage"></select>
+      </label>
+    </div>
+  </header>
+
+  <!-- Résultat de la dernière action : succès ou refus du contrat -->
+  <p id="message" role="status">Connexion au noeud local...</p>
+
+  <main>
+    <section>
+      <h2>Avancement</h2>
+      <ol id="progression"></ol>
+      <dl id="details"></dl>
+    </section>
+
+    <section>
+      <h2>Actions</h2>
+      <p class="aide">Tous les boutons restent actifs : c'est le contrat qui refuse un mauvais rôle ou un mauvais ordre.</p>
+      <div class="actions">
+        <div><span>Admin</span><button id="creer">1. Créer un stage</button></div>
+        <div><span>Entreprise</span><button id="valider-stage">2. Valider le stage</button></div>
+        <div>
+          <span>Étudiant</span>
+          <input type="file" id="rapport" aria-label="Fichier du rapport">
+          <button id="soumettre-rapport">3. Soumettre le rapport</button>
+        </div>
+        <div><span>Encadrant</span><button id="valider-rapport">4. Valider le rapport</button></div>
+        <div>
+          <span>Encadrant</span>
+          <input type="number" id="note" value="15" aria-label="Note sur 20">
+          <button id="noter">5. Attribuer la note</button>
+        </div>
+        <div>
+          <span>Encadrant</span>
+          <button id="emettre-certificat">6. Signer et émettre le certificat</button>
+          <a id="telechargement" hidden>Télécharger le certificat</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Vérifier un certificat</h2>
+      <p class="aide">Ouvert à tous. Le fichier est comparé au stage affiché.</p>
+      <input type="file" id="certificat" accept=".json" aria-label="Fichier du certificat">
+      <button id="verifier">Vérifier</button>
+      <ul id="verification"></ul>
+    </section>
+
+    <section>
+      <h2>Journal d'audit</h2>
+      <ol id="journal"></ol>
+    </section>
+  </main>
+
+  <!-- ethers.js, puis l'adresse et l'ABI du contrat (fichier créé par "npm run deployer") -->
+  <script src="../node_modules/ethers/dist/ethers.umd.min.js"></script>
+  <script src="contrat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

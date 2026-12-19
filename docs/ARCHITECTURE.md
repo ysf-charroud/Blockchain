@@ -5,17 +5,20 @@
 Le projet a deux parties :
 
 - **sur la chaîne** : le contrat `EvaluationStage`, qui applique les règles et garde les empreintes ;
-- **hors chaîne** : les fichiers (rapport, certificat) et les scripts qui les manipulent.
+- **hors chaîne** : les fichiers (rapport, certificat), les scripts et la page web qui les manipulent.
 
 ```mermaid
 flowchart LR
     Acteurs["Admin, Entreprise,<br/>Étudiant, Encadrant"] --> CLI["scripts/cli.js"]
+    Acteurs --> Page["interface/<br/>page web"]
+    Page -->|"transactions et empreintes"| Contrat
     CLI --> Cert["scripts/certificat.js"]
     Cert --> Fichiers[("donnees/<br/>rapport et certificat")]
     CLI -->|"transactions et empreintes"| Contrat["Contrat EvaluationStage"]
     Contrat -->|"événements"| Journal["Journal d'audit"]
     subgraph HorsChaine["Hors chaîne"]
         CLI
+        Page
         Cert
         Fichiers
     end
@@ -24,6 +27,8 @@ flowchart LR
         Journal
     end
 ```
+
+La page web et le CLI font la même chose. La page parle directement au nœud local, sans serveur web. Elle refait les calculs de `certificat.js` dans le navigateur, car une page ne peut pas lire les fichiers du projet. Les certificats ont le même format des deux côtés.
 
 ## Machine à états
 
